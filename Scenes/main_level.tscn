@@ -30,6 +30,10 @@ axis_value = 1.0
 [sub_resource type="Shortcut" id="Shortcut_ha3dl"]
 events = [SubResource("InputEventKey_236hc"), SubResource("InputEventJoypadButton_lwkuy"), SubResource("InputEventJoypadMotion_tqiex")]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_0f38n"]
+atlas = ExtResource("6_236hc")
+region = Rect2(32, 0, 32, 32)
+
 [sub_resource type="InputEventKey" id="InputEventKey_ha3dl"]
 device = -1
 keycode = 4194319
@@ -43,6 +47,10 @@ axis_value = -1.0
 
 [sub_resource type="Shortcut" id="Shortcut_o18aq"]
 events = [SubResource("InputEventKey_ha3dl"), SubResource("InputEventJoypadButton_f3gli"), SubResource("InputEventJoypadMotion_2jcip")]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00ibs"]
+atlas = ExtResource("6_236hc")
+region = Rect2(0, 0, 32, 32)
 
 [node name="Main level" type="Node2D" unique_id=742765848]
 script = ExtResource("1_ikcpc")
@@ -186,25 +194,25 @@ horizontal_alignment = 1
 [node name="Player select" type="Node" parent="." unique_id=543821570]
 
 [node name="Player right" type="Button" parent="Player select" unique_id=1643934559]
-offset_left = 50.0
-offset_top = -15.0
-offset_right = 67.0
-offset_bottom = 16.0
+offset_left = 45.0
+offset_top = -19.0
+offset_right = 85.0
+offset_bottom = 21.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 action_mode = 0
 shortcut = SubResource("Shortcut_ha3dl")
-text = ""
+icon = SubResource("AtlasTexture_0f38n")
 flat = true
 
 [node name="Player left" type="Button" parent="Player select" unique_id=1226100964]
-offset_left = 10.0
-offset_top = -15.0
-offset_right = 27.0
-offset_bottom = 16.0
+offset_left = -8.0
+offset_top = -19.0
+offset_right = 32.0
+offset_bottom = 21.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 action_mode = 0
 shortcut = SubResource("Shortcut_o18aq")
-text = ""
+icon = SubResource("AtlasTexture_00ibs")
 flat = true
 
 [connection signal="timeout" from="Spawn timer" to="." method="_on_spawn_timer_timeout"]

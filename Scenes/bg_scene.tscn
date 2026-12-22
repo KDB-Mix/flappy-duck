@@ -9,8 +9,3 @@ script = ExtResource("1_eekoa")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1642173696]
 texture = ExtResource("1_l78nh")
 hframes = 4
-
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=740622887]
-rect = Rect2(-283, -180, 566, 360)
-
-[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

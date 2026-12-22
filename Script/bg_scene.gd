@@ -10,6 +10,4 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if GlobalValues.state == GlobalValues.gameState.playing:
 		global_position.x += 20 * (varient+1) * delta
-
-func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
-	global_position.x -= 1080
+		if global_position.x >= 600: global_position.x -= 1620

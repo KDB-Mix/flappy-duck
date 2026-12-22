@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 func _on_spawn_timer_timeout() -> void:
 	if GlobalValues.state == GlobalValues.gameState.playing:
 		var pillarNode: Area2D
-		if GlobalValues.pillars.is_empty(): pillarNode = pillar.instantiate()
+		if GlobalValues.pillars.size() < 3: pillarNode = pillar.instantiate()
 		else: 
 			pillarNode = GlobalValues.pillars[0]
 			GlobalValues.pillars.remove_at(0)
@@ -76,7 +76,7 @@ func lost():
 	ui.visible = true
 	spawn_timer.stop()
 	for pillarNode in pillars.get_children():
-		if GlobalValues.pillars.has(pillarNode):
+		if !GlobalValues.pillars.has(pillarNode):
 			pillarNode.set_process(false)
 			GlobalValues.pillars.append(pillarNode)
 	if SaveManager.saveScore(GlobalValues.score): SfxManager.win.play()
