@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c3ymq5r2jxtei"]
+
+[ext_resource type="Script" uid="uid://dy3du5hn3i0ko" path="res://Script/bg_scene.gd" id="1_eekoa"]
+[ext_resource type="Texture2D" uid="uid://cmghf4yhjb8ah" path="res://Sprites/Background-parallax-mountains.png" id="1_l78nh"]
+
+[node name="BG scene" type="Node2D" unique_id=1074047224]
+script = ExtResource("1_eekoa")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1642173696]
+texture = ExtResource("1_l78nh")
+hframes = 4
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=740622887]
+rect = Rect2(-283, -180, 566, 360)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

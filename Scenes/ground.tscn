@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bxfum8tp2s8su"]
+
+[ext_resource type="Texture2D" uid="uid://doa3usqfy4n2l" path="res://Sprites/Flappy bird ground.png" id="1_688p1"]
+[ext_resource type="Script" uid="uid://d1fcew7mh6xvq" path="res://Scripts/ground.gd" id="1_oltiy"]
+
+[node name="Ground" type="Node2D" unique_id=1712930412]
+z_index = 10
+script = ExtResource("1_oltiy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=440505062]
+position = Vector2(0, 194)
+texture = ExtResource("1_688p1")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1169266716]
+position = Vector2(0, -194)
+texture = ExtResource("1_688p1")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=641873241]
+rect = Rect2(-156, -280, 312, 560)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

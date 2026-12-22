@@ -1,0 +1,214 @@
+[gd_scene format=3 uid="uid://dda1qedij3fbw"]
+
+[ext_resource type="Script" uid="uid://brc86v7ybaakc" path="res://Scripts/main_level.gd" id="1_ikcpc"]
+[ext_resource type="PackedScene" uid="uid://pqqgrpxte8tn" path="res://Scenes/player.tscn" id="1_q2fht"]
+[ext_resource type="Texture2D" uid="uid://b8waconrpnn4x" path="res://Sprites/Sun.png" id="3_5erdv"]
+[ext_resource type="PackedScene" uid="uid://bxfum8tp2s8su" path="res://Scenes/ground.tscn" id="3_qbrl8"]
+[ext_resource type="PackedScene" uid="uid://c3ymq5r2jxtei" path="res://Scenes/bg_scene.tscn" id="5_a2ia3"]
+[ext_resource type="Texture2D" uid="uid://dgcxocufob03x" path="res://Sprites/Icons.png" id="6_236hc"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qbrl8"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5erdv"]
+normal = Vector2(0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2ia3"]
+atlas = ExtResource("6_236hc")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="InputEventKey" id="InputEventKey_236hc"]
+device = -1
+keycode = 4194321
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_lwkuy"]
+button_index = 14
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_tqiex"]
+axis_value = 1.0
+
+[sub_resource type="Shortcut" id="Shortcut_ha3dl"]
+events = [SubResource("InputEventKey_236hc"), SubResource("InputEventJoypadButton_lwkuy"), SubResource("InputEventJoypadMotion_tqiex")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_ha3dl"]
+device = -1
+keycode = 4194319
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_f3gli"]
+button_index = 13
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_2jcip"]
+axis_value = -1.0
+
+[sub_resource type="Shortcut" id="Shortcut_o18aq"]
+events = [SubResource("InputEventKey_ha3dl"), SubResource("InputEventJoypadButton_f3gli"), SubResource("InputEventJoypadMotion_2jcip")]
+
+[node name="Main level" type="Node2D" unique_id=742765848]
+script = ExtResource("1_ikcpc")
+
+[node name="Player" parent="." unique_id=463506455 instance=ExtResource("1_q2fht")]
+unique_name_in_owner = true
+position = Vector2(40, 0)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=693332213]
+
+[node name="BG" type="CanvasLayer" parent="." unique_id=1158426940]
+layer = -15
+
+[node name="ColorRect" type="ColorRect" parent="BG" unique_id=1603852440]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.46666667, 1, 1)
+
+[node name="Spawn timer" type="Timer" parent="." unique_id=2084692120]
+
+[node name="level boundries" type="Area2D" parent="." unique_id=493729288]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="level boundries" unique_id=1171503068]
+position = Vector2(0, 132)
+shape = SubResource("WorldBoundaryShape2D_qbrl8")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="level boundries" unique_id=1182433726]
+position = Vector2(0, -132)
+shape = SubResource("WorldBoundaryShape2D_5erdv")
+
+[node name="Scrolling things" type="Node" parent="." unique_id=1103169583]
+
+[node name="Ground3" parent="Scrolling things" unique_id=1712930412 instance=ExtResource("3_qbrl8")]
+position = Vector2(-326, 0)
+
+[node name="Ground2" parent="Scrolling things" unique_id=1603353749 instance=ExtResource("3_qbrl8")]
+position = Vector2(-46, 0)
+
+[node name="Ground" parent="Scrolling things" unique_id=562919579 instance=ExtResource("3_qbrl8")]
+position = Vector2(234, 0)
+
+[node name="Ground4" parent="Scrolling things" unique_id=479131002 instance=ExtResource("3_qbrl8")]
+position = Vector2(-606, 0)
+
+[node name="BG not canvasitem" type="Node2D" parent="." unique_id=277954753]
+z_index = -10
+
+[node name="Sun" type="Sprite2D" parent="BG not canvasitem" unique_id=35123181]
+position = Vector2(-168, -108)
+texture = ExtResource("3_5erdv")
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="BG not canvasitem/Sun" unique_id=1943465939]
+rotation = -0.5235988
+energy = 0.5
+height = 0.1
+
+[node name="BG scene" parent="BG not canvasitem" unique_id=1074047224 instance=ExtResource("5_a2ia3")]
+
+[node name="BG scene3" parent="BG not canvasitem" unique_id=1469053238 instance=ExtResource("5_a2ia3")]
+position = Vector2(-540, 0)
+
+[node name="BG scene2" parent="BG not canvasitem" unique_id=834217749 instance=ExtResource("5_a2ia3")]
+position = Vector2(540, 0)
+
+[node name="BG scene4" parent="BG not canvasitem" unique_id=1825370214 instance=ExtResource("5_a2ia3")]
+z_index = 1
+varient = 1
+
+[node name="BG scene5" parent="BG not canvasitem" unique_id=1964960963 instance=ExtResource("5_a2ia3")]
+z_index = 1
+position = Vector2(-540, 0)
+varient = 1
+
+[node name="BG scene6" parent="BG not canvasitem" unique_id=1139898503 instance=ExtResource("5_a2ia3")]
+z_index = 1
+position = Vector2(540, 0)
+varient = 1
+
+[node name="BG scene7" parent="BG not canvasitem" unique_id=1426700892 instance=ExtResource("5_a2ia3")]
+z_index = 2
+varient = 2
+
+[node name="BG scene8" parent="BG not canvasitem" unique_id=145563456 instance=ExtResource("5_a2ia3")]
+z_index = 2
+position = Vector2(-540, 0)
+varient = 2
+
+[node name="BG scene9" parent="BG not canvasitem" unique_id=1193199417 instance=ExtResource("5_a2ia3")]
+z_index = 2
+position = Vector2(540, 0)
+varient = 2
+
+[node name="BG scene10" parent="BG not canvasitem" unique_id=652912684 instance=ExtResource("5_a2ia3")]
+z_index = 3
+varient = 3
+
+[node name="BG scene11" parent="BG not canvasitem" unique_id=113121576 instance=ExtResource("5_a2ia3")]
+z_index = 3
+position = Vector2(-540, 0)
+varient = 3
+
+[node name="BG scene12" parent="BG not canvasitem" unique_id=977089201 instance=ExtResource("5_a2ia3")]
+z_index = 3
+position = Vector2(540, 0)
+varient = 3
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1295395371]
+
+[node name="CheckButton" type="CheckButton" parent="UI" unique_id=1418389838]
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.1
+anchor_bottom = 0.1
+offset_right = 44.0
+offset_bottom = 24.0
+button_pressed = true
+icon = SubResource("AtlasTexture_a2ia3")
+
+[node name="Pillars" type="Node" parent="." unique_id=77516676]
+
+[node name="Score" type="CanvasLayer" parent="." unique_id=2119733251]
+
+[node name="Score" type="Label" parent="Score" unique_id=1252645279]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.1
+anchor_right = 0.5
+anchor_bottom = 0.1
+offset_left = -66.5
+offset_right = 66.5
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "0"
+horizontal_alignment = 1
+
+[node name="Player select" type="Node" parent="." unique_id=543821570]
+
+[node name="Player right" type="Button" parent="Player select" unique_id=1643934559]
+offset_left = 50.0
+offset_top = -15.0
+offset_right = 67.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+action_mode = 0
+shortcut = SubResource("Shortcut_ha3dl")
+text = ""
+flat = true
+
+[node name="Player left" type="Button" parent="Player select" unique_id=1226100964]
+offset_left = 10.0
+offset_top = -15.0
+offset_right = 27.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+action_mode = 0
+shortcut = SubResource("Shortcut_o18aq")
+text = ""
+flat = true
+
+[connection signal="timeout" from="Spawn timer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="body_entered" from="level boundries" to="." method="_on_level_boundries_body_entered"]
+[connection signal="toggled" from="UI/CheckButton" to="." method="_on_check_button_toggled"]
+[connection signal="pressed" from="Player select/Player right" to="." method="_on_player_right_pressed"]
+[connection signal="pressed" from="Player select/Player left" to="." method="_on_player_left_pressed"]

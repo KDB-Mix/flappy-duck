@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://126ib6ir8eqd"
+path="res://.godot/imported/lose sfx.mp3-65b64678e8eeeb5c9d30aa4c512acee6.mp3str"
+
+[deps]
+
+source_file="res://SFX/lose sfx.mp3"
+dest_files=["res://.godot/imported/lose sfx.mp3-65b64678e8eeeb5c9d30aa4c512acee6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://do7velwe5jjv0"]
+
+[ext_resource type="Script" uid="uid://bgiurvl27mxv6" path="res://Scripts/pillar.gd" id="1_affyb"]
+[ext_resource type="Texture2D" uid="uid://cv45u0rcb7r1w" path="res://Sprites/pillar.png" id="1_iiqsp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_affyb"]
+size = Vector2(20, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7id7u"]
+size = Vector2(11, 82)
+
+[node name="Pillar" type="Area2D" unique_id=2115823979]
+script = ExtResource("1_affyb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=369689941]
+position = Vector2(0, -100)
+texture = ExtResource("1_iiqsp")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=2021973457]
+position = Vector2(0, 210)
+texture = ExtResource("1_iiqsp")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=498745156]
+position = Vector2(0, 100)
+texture = ExtResource("1_iiqsp")
+flip_v = true
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=917800348]
+position = Vector2(0, -202)
+texture = ExtResource("1_iiqsp")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1152959585]
+position = Vector2(0, -136)
+shape = SubResource("RectangleShape2D_affyb")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1074157668]
+position = Vector2(0, 136)
+shape = SubResource("RectangleShape2D_affyb")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=140736440]
+rect = Rect2(-26, -175, 52, 350)
+
+[node name="Score area" type="Area2D" parent="." unique_id=705373137]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Score area" unique_id=1867673090]
+position = Vector2(-14.5, 0)
+shape = SubResource("RectangleShape2D_7id7u")
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="body_entered" from="Score area" to="." method="_on_score_area_body_entered"]

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://lease2wxdjci"]
+
+[ext_resource type="Script" uid="uid://bl25uvvlhww4v" path="res://Scripts/sfx_manager.gd" id="1_qhui8"]
+[ext_resource type="AudioStream" uid="uid://djedifdggyxv3" path="res://SFX/boing.mp3" id="2_roany"]
+[ext_resource type="AudioStream" uid="uid://126ib6ir8eqd" path="res://SFX/lose sfx.mp3" id="3_eh660"]
+[ext_resource type="AudioStream" uid="uid://bbsclpqy6edm3" path="res://SFX/partyblower.mp3" id="4_qmvic"]
+[ext_resource type="AudioStream" uid="uid://cqone3go3u7ro" path="res://SFX/pop.mp3" id="5_8sxov"]
+
+[node name="SFX manager" type="Node" unique_id=202716893]
+script = ExtResource("1_qhui8")
+
+[node name="Jump" type="AudioStreamPlayer2D" parent="." unique_id=1676032233]
+stream = ExtResource("2_roany")
+pitch_scale = 1.3
+max_distance = 1000000000000.0
+attenuation = 0.0
+panning_strength = 0.0
+
+[node name="Lost" type="AudioStreamPlayer2D" parent="." unique_id=1862704667]
+stream = ExtResource("3_eh660")
+max_distance = 1000000000000.0
+attenuation = 0.0
+panning_strength = 0.0
+
+[node name="Win" type="AudioStreamPlayer2D" parent="." unique_id=1668115998]
+stream = ExtResource("4_qmvic")
+max_distance = 1000000000000.0
+attenuation = 0.0
+panning_strength = 0.0
+
+[node name="Click" type="AudioStreamPlayer2D" parent="." unique_id=39970739]
+stream = ExtResource("5_8sxov")
+max_distance = 1000000000000.0
+attenuation = 0.0
+panning_strength = 0.0
